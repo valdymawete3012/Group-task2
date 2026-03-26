@@ -1,0 +1,8 @@
+node_modules/
+.env
+.env.*
+.DS_Store
+*.bak
+admission-server/node_modules/
+admission-server/.local-chromium/
+/*.log

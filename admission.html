@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admission Application - Bugema University</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-dark: #1e40af;
+            --secondary: #3b82f6;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            <nav role="navigation" aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="about Department.html">About</a>
+                <a href="about Department.html#departments">Departments</a>
+                <a href="about Department.html#programs">Programs</a>
+                <a href="about Department.html#research">Research</a>
+                <a href="staff.html">Staff</a>
+                <a href="portal.html">Student Portal</a>
+                <a href="events.html">Events</a>
+                <a href="admission.html">Admissions</a>
+                <a href="registration Form.html">Registration</a>
+                <a href="Timetable page.html">Timetable</a>
+                <a href="links.html">Links</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--secondary);
+            color: white;
+            padding: 8px 16px;
+            z-index: 9999;
+        }
+        .skip-link:focus { top: 0; }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .logo-container img {
+            max-width: 150px;
+            height: auto;
+            border-radius: 50%;
+            background: white;
+            padding: 10px;
+            margin-bottom: 15px;
+        }
+        
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        nav {
+            background: rgba(255,255,255,0.95);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        nav a {
+            color: var(--primary);
+            text-decoration: none;
+            margin: 0 10px;
+            padding: 8px 16px;
+            font-weight: 600;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        
+        nav a:hover {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .container { max-width: 700px; margin: 0 auto; }
+        
+        .form-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            margin-bottom: 30px;
+        }
+        
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid var(--secondary);
+        }
+        
+        .form-header img {
+            max-width: 120px;
+            height: auto;
+            border-radius: 50%;
+            margin-bottom: 15px;
+        }
+        
+        .form-header h2 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .form-group { margin-bottom: 25px; }
+        
+        label {
+            display: block;
+            color: var(--text-dark);
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="date"],
+        select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: var(--bg-light);
+        }
+        
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--secondary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+        }
+        
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            margin-top: 10px;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .radio-option input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 8px;
+            cursor: pointer;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .required { color: #ef4444; }
+        
+        /* Admission Letter */
+        .admission-letter {
+            display: none;
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            border: 3px solid var(--primary);
+            margin-top: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .letter-head {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .letter-head img {
+            max-width: 100px;
+            height: auto;
+            border-radius: 50%;
+            background: white;
+            padding: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .letter-title {
+            text-align: center;
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 30px;
+            font-weight: 700;
+            text-transform: uppercase;
+            text-decoration: underline;
+        }
+        
+        .letter-content {
+            line-height: 2;
+            font-size: 1.1rem;
+        }
+        
+        .letter-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .letter-row:last-child { border-bottom: none; }
+        
+        .letter-label {
+            font-weight: 700;
+            color: var(--primary);
+            min-width: 180px;
+        }
+        
+        .letter-value {
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+        
+        .highlight-box {
+            background: #fef3c7;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent);
+            margin: 25px 0;
+        }
+        
+        .signature-section {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 50px;
+            padding-top: 30px;
+        }
+        
+        .signature-line {
+            text-align: center;
+            border-top: 2px solid var(--primary);
+            padding-top: 10px;
+            width: 200px;
+            font-weight: 700;
+        }
+        
+        .download-btn {
+            display: inline-block;
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+            margin-top: 20px;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        @media print {
+            body * { visibility: hidden; }
+            .admission-letter, .admission-letter * { visibility: visible; }
+            .admission-letter { 
+                display: block !important; 
+                border: 2px solid #000;
+            }
+            .download-btn { display: none; }
+        }
+        
+        @media (max-width: 768px) {
+            .form-card { padding: 25px; }
+            .radio-group { flex-direction: column; gap: 10px; }
+            nav a { display: block; margin: 5px 0; }
+            .letter-row { flex-direction: column; }
+            .signature-section { flex-direction: column; gap: 30px; }
+            .signature-line { margin: 0 auto; }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <header>
+        <div class="logo-container">
+            <img src="Logo.png.png" alt="Bugema University Logo">
+        </div>
+        <h1>Admission Application</h1>
+        <p>School of Science and Technology</p>
+    </header>
+    
+    <nav role="navigation">
+        <a href="index.html">Home</a>
+        <a href="about Department.html">About</a>
+        <a href="staff.html">Staff</a>
+        <a href="portal.html">Student Portal</a>
+        <a href="registration Form.html">Registration</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+    
+    <div class="container">
+        <div class="form-card">
+            <div class="form-header">
+                <img src="Logo.png.png" alt="Bugema University">
+                <h2>Undergraduate Admission Form</h2>
+                <p style="color: var(--text-light);">Academic Year 2025/2026</p>
+            </div>
+            
+            <form id="admissionForm" onsubmit="generateAdmissionLetter(event)">
+                <div class="form-group">
+                    <label for="fullName">Full Name <span class="required">*</span></label>
+                    <input type="text" id="fullName" required placeholder="Enter your full legal name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address <span class="required">*</span></label>
+                    <input type="email" id="email" required placeholder="your.email@example.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="dob">Date of Birth <span class="required">*</span></label>
+                    <input type="date" id="dob" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Gender <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="gender" value="Male" required>
+                            Male
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="gender" value="Female">
+                            Female
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="course">Program of Interest <span class="required">*</span></label>
+                    <select id="course" required onchange="generateIDNumber()">
+                        <option value="">-- Select Your Preferred Program --</option>
+                        <option value="computer-science">BSc Computer Science</option>
+                        <option value="information-technology">BSc Information Technology</option>
+                        <option value="software-engineering">BSc Software Engineering</option>
+                        <option value="network-administration">BSc Network Administration</option>
+                        <option value="cybersecurity">BSc Cybersecurity</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="country">Country of Origin <span class="required">*</span></label>
+                    <input type="text" id="country" required placeholder="e.g., Uganda, Kenya, Tanzania">
+                </div>
+                
+                <div class="form-group">
+                    <label for="religion">Religious Affiliation <span class="required">*</span></label>
+                    <select id="religion" required>
+                        <option value="">-- Select --</option>
+                        <option value="christianity">Christianity</option>
+                        <option value="islam">Islam</option>
+                        <option value="hinduism">Hinduism</option>
+                        <option value="buddhism">Buddhism</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="status">Student Status <span class="required">*</span></label>
+                    <select id="status" required>
+                        <option value="">-- Select Status --</option>
+                        <option value="regular">Regular Student (Full-time on campus)</option>
+                        <option value="in-service">In-Service Student (Working professional)</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="submit-btn">
+                    🎓 Submit Application
+                </button>
+            </form>
+            
+            <div id="admissionLetter" class="admission-letter">
+                <!-- Letter Head -->
+                <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #1e3a8a; padding-bottom: 15px; margin-bottom: 20px;">
+                    <div style="flex: 1;">
+                        <h1 style="color: #1e3a8a; font-size: 28px; margin: 0 0 10px 0; text-transform: uppercase;">BUGEMA UNIVERSITY</h1>
+                        <div style="font-size: 11px; line-height: 1.4; color: #555;">
+                            <p style="margin: 0;"><strong>Main Campus</strong></p>
+                            <p style="margin: 0;">32km, Gayaza - Zirobwe Road</p>
+                            <p style="margin: 0;">P.O.Box 6529</p>
+                            <p style="margin: 0;">KAMPALA - UGANDA</p>
+                            <p style="margin: 0;">Tel: 256-312-351400</p>
+                            <p style="margin: 0;">Fax: 256-312-351401</p>
+                            <p style="margin: 0;">Email: registrar@bugemauniv.ac.ug</p>
+                            <p style="margin: 0;">Website: www.bugemauniv.ac.ug</p>
+                        </div>
+                    </div>
+                    <div style="text-align: center; padding: 0 20px;">
+                        <img src="Logo.png.png" alt="Bugema University Logo" style="max-width: 100px; height: auto; border-radius: 50%;">
+                    </div>
+                    <div style="flex: 1; font-size: 11px; line-height: 1.4; color: #555; text-align: right;">
+                        <p style="margin: 0;"><strong>Kampala Campus</strong></p>
+                        <p style="margin: 0;">2 miles Bombo Road</p>
+                        <p style="margin: 0;">Between Total Petrol Station</p>
+                        <p style="margin: 0;">& Makerere Yellow Primary Sch</p>
+                        <p style="margin: 0;">Mugerwa-Aworiqera Rd.</p>
+                        <p style="margin: 0;">P.O. Box 6529 KAMPALA - (U)</p>
+                        <p style="margin: 0;">Tel: +256 312 266 630 / 631</p>
+                    </div>
+                </div>
+                
+                <!-- Office Header -->
+                <div style="text-align: center; margin-bottom: 25px;">
+                    <h2 style="color: #1e3a8a; font-size: 18px; margin: 0; text-transform: uppercase; letter-spacing: 1px;">OFFICE OF THE REGISTRAR</h2>
+                </div>
+                
+                <!-- Date and Recipient -->
+                <div style="margin-bottom: 20px;">
+                    <p style="margin: 0 0 15px 0; color: #333;" id="letterDate">August 28, 2024</p>
+                    <p style="margin: 0 0 15px 0; color: #333;" id="studentNameRecipient">Mawete Tutala Valdi</p>
+                    <p style="margin: 0 0 15px 0; color: #333;">Dear Student,</p>
+                </div>
+                
+                <!-- Subject Line -->
+                <div style="margin-bottom: 20px;">
+                    <p style="margin: 0; color: #333; font-weight: 700; text-decoration: underline;">RE: YOUR ADMISSION TO BUGEMA UNIVERSITY</p>
+                </div>
+                
+                <!-- Main Content -->
+                <div style="line-height: 1.6; color: #333; font-size: 13px; text-align: justify;">
+                    <p style="margin: 0 0 15px 0;">I am pleased to inform you that your application to join Bugema University has been approved. You have been accepted as a <strong>regular student</strong> for the program:</p>
+                    
+                    <div style="background: #f0f9ff; border-left: 4px solid #1e3a8a; padding: 15px; margin: 20px 0;">
+                        <p style="margin: 0 0 5px 0; font-weight: 700; color: #1e3a8a;" id="programName">Bachelor of Science in Network Administration</p>
+                        <p style="margin: 0; color: #555; font-size: 12px;">This is a Three-Year Degree program</p>
+                    </div>
+                    
+                    <p style="margin: 0 0 15px 0;"><strong>Enrollment started on:</strong> <span id="enrollmentDate" style="color: #1e3a8a; font-weight: 600;">August 05, 2024</span></p>
+                    
+                    <p style="margin: 0 0 15px 0;">School fees are payable at the bank (refer to the bank accounts listed in the fee structure); either through cash deposit, bank draft or wire transfer. Either way, ensure that you have enough documentary evidence for your payment. No student will be registered without clearance from the Business Office.</p>
+                    
+                    <p style="margin: 0 0 15px 0;">For residents, only a bed is provided in the hostel. You are therefore advised to carry adequate bedding, clothes and pocket money. There is a bank in the campus and all students are advised to open an account to keep their pocket money. Students whose Secondary School Education was not done in English as a language of instruction, will be required to enroll for Intensive English program for one year. The campus is fully covered with internet connectivity and therefore students are advised to have their personal laptops for easy accessibility and e-learning.</p>
+                    
+                    <p style="margin: 0 0 15px 0;">On arrival, the Dean of Students will provide you with a student handbook, which you should endeavor to read and understand. The Dean will also advise you on your residential status.</p>
+                    
+                    <p style="margin: 0 0 15px 0;">Thank you for choosing Bugema University. May God bless you in all your plans.</p>
+                </div>
+                
+                <!-- Closing -->
+                <div style="margin-top: 30px;">
+                    <p style="margin: 0 0 40px 0;">Sincerely,</p>
+                    
+                    <div style="display: flex; align-items: flex-end; gap: 15px;">
+                        <div style="border-top: 2px solid #1e3a8a; padding-top: 10px; min-width: 200px;">
+                            <p style="margin: 0; font-weight: 700; color: #1e3a8a;">Registrar</p>
+                            <p style="margin: 0; font-size: 12px; color: #555;">Records and Admissions</p>
+                        </div>
+                        <div style="margin-bottom: 10px;">
+                            <div style="width: 120px; height: 120px; border: 2px dashed #1e3a8a; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #1e3a8a; font-size: 11px; text-align: center; opacity: 0.3;">
+                                OFFICIAL<br>STAMP
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Note Section -->
+                <div style="margin-top: 40px; padding-top: 20px; border-top: 2px solid #e5e7eb;">
+                    <p style="margin: 0 0 10px 0; font-weight: 700; color: #333;">Note:</p>
+                    <p style="margin: 0 0 10px 0; font-size: 12px; color: #555; text-align: justify;">
+                        The University reserves the right to withdraw this admission and/or recall the award in case of any academic anomalies that may not be realized at the time of issuance.
+                    </p>
+                    <p style="margin: 0; font-size: 12px; color: #555; font-weight: 600;">
+                        Please be sure to present your Original certificates/pass slips on re-registration
+                    </p>
+                </div>
+                
+                <!-- Footer -->
+                <div style="margin-top: 50px; padding-top: 20px; border-top: 2px solid #1e3a8a; text-align: center;">
+                    <p style="margin: 0 0 10px 0; font-weight: 700; color: #1e3a8a; font-size: 12px;">A CHARTERED SEVENTH-DAY ADVENTIST INSTITUTION</p>
+                    <p style="margin: 0; font-size: 10px; color: #555;">
+                        <strong>MISSION:</strong> "To offer an excellent and distinctive holistic Christian education designed to prepare our students through training, research and scholarship for productive lives of useful service to God and to Society with uncompromising integrity, honesty and loyalty"
+                    </p>
+                </div>
+                
+                <button onclick="downloadPDF()" class="download-btn">
+                    📥 Download Admission Letter (PDF)
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- html2pdf for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>
+        // sendAcceptanceEmail will POST to a backend endpoint /api/send-acceptance
+        // that must be running separately (see admission-server/README.md).
+        
+        let currentID = '';
+        
+        function generateIDNumber() {
+            const course = document.getElementById('course').value;
+            const year = new Date().getFullYear().toString().substr(-2);
+            
+            let courseCode = '';
+            switch(course) {
+                case 'computer-science': courseCode = 'BCS'; break;
+                case 'information-technology': courseCode = 'BIT'; break;
+                case 'software-engineering': courseCode = 'BSE'; break;
+                case 'network-administration': courseCode = 'BCN'; break;
+                case 'cybersecurity': courseCode = 'BCY'; break;
+                default: courseCode = 'BCI';
+            }
+            
+            const randomNum = Math.floor(Math.random() * 9000) + 1000;
+            currentID = `${year}/${courseCode}/BU/R/${randomNum}`;
+            return currentID;
+        }
+        
+        async function generateAdmissionLetter(event) {
+            event.preventDefault();
+            
+            // Show loading state
+            const submitBtn = event.target.querySelector('.submit-btn');
+            const originalBtnText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '⏳ Processing...';
+            submitBtn.disabled = true;
+            
+            try {
+                const fullName = document.getElementById('fullName').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const dob = document.getElementById('dob').value;
+                const genderElement = document.querySelector('input[name="gender"]:checked');
+                
+                // Validation
+                if (!genderElement) {
+                    showNotification('⚠️ Please select your gender', 'error');
+                    submitBtn.innerHTML = originalBtnText;
+                    submitBtn.disabled = false;
+                    return;
+                }
+                
+                const gender = genderElement.value;
+                const courseSelect = document.getElementById('course');
+                const course = courseSelect.options[courseSelect.selectedIndex].text;
+                const country = document.getElementById('country').value.trim();
+                const religionSelect = document.getElementById('religion');
+                const religion = religionSelect.options[religionSelect.selectedIndex].text;
+                const statusSelect = document.getElementById('status');
+                const status = statusSelect.options[statusSelect.selectedIndex].text;
+                
+                if (!currentID) generateIDNumber();
+                
+                // Populate the professional admission letter
+                const today = new Date();
+                const formattedDate = today.toLocaleDateString('en-GB', {
+                    day: 'numeric', month: 'long', year: 'numeric'
+                });
+                
+                document.getElementById('letterDate').textContent = formattedDate;
+                document.getElementById('studentNameRecipient').textContent = fullName;
+                document.getElementById('programName').textContent = course;
+                
+                // Calculate enrollment start date (2 weeks from now)
+                const enrollmentDate = new Date(today);
+                enrollmentDate.setDate(enrollmentDate.getDate() + 14);
+                document.getElementById('enrollmentDate').textContent = enrollmentDate.toLocaleDateString('en-GB', {
+                    day: 'numeric', month: 'long', year: 'numeric'
+                });
+                
+                // Show admission letter
+                const admissionLetter = document.getElementById('admissionLetter');
+                admissionLetter.style.display = 'block';
+                admissionLetter.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+                // Send acceptance email and wait for result (server may queue)
+                try {
+                    const resp = await sendAcceptanceEmail(email, fullName, currentID, course);
+                    if (resp && resp.ok) {
+                        showNotification('✅ Application submitted successfully! Acceptance email sent.', 'success');
+                    } else if (resp && resp.queued) {
+                        showNotification('📨 Application received. Email queued for delivery; you will receive it shortly.', 'info');
+                    } else {
+                        showNotification('📨 Application submitted. Email sending status unknown; please check later.', 'info');
+                    }
+                } catch (err) {
+                    console.error('Email API error', err);
+                    showNotification('⚠️ Application submitted but failed to send acceptance email. Please download the letter.', 'warning');
+                }
+                
+                // Reset button
+                submitBtn.innerHTML = originalBtnText;
+                submitBtn.disabled = false;
+                
+            } catch (error) {
+                console.error('Error:', error);
+                showNotification('❌ An error occurred. Please try again.', 'error');
+                submitBtn.innerHTML = originalBtnText;
+                submitBtn.disabled = false;
+            }
+        }
+        
+        async function sendAcceptanceEmail(toEmail, studentName, applicationID, program) {
+            try {
+                const resp = await fetch('/api/send-acceptance', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        to_email: toEmail,
+                        student_name: studentName,
+                        application_id: applicationID,
+                        program: program,
+                        issue_date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+                    })
+                });
+
+                const result = await resp.json().catch(() => ({}));
+
+                if (!resp.ok) {
+                    console.warn('Server email send failed', result);
+                    // Return the result so caller can handle queued behaviour
+                    return result;
+                }
+
+                // success
+                return result;
+            } catch (err) {
+                console.error('Failed to call email API', err);
+                throw err;
+            }
+        }
+        
+        function showNotification(message, type = 'info') {
+            // Remove existing notifications
+            const existing = document.querySelectorAll('.notification-toast');
+            existing.forEach(n => n.remove());
+            
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = 'notification-toast';
+            
+            // Color scheme based on type
+            let bgColor = 'linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%)'; // info
+            let icon = 'ℹ️';
+            
+            if (type === 'success') {
+                bgColor = 'linear-gradient(135deg, #059669 0%, #10b981 100%)';
+                icon = '✅';
+            } else if (type === 'error') {
+                bgColor = 'linear-gradient(135deg, #dc2626 0%, #ef4444 100%)';
+                icon = '❌';
+            } else if (type === 'warning') {
+                bgColor = 'linear-gradient(135deg, #d97706 0%, #f59e0b 100%)';
+                icon = '⚠️';
+            }
+            
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${bgColor};
+                color: white;
+                padding: 18px 24px;
+                border-radius: 12px;
+                box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+                z-index: 99999;
+                font-weight: 600;
+                font-size: 15px;
+                animation: slideInRight 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+                max-width: 450px;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                backdrop-filter: blur(10px);
+            `;
+            notification.innerHTML = `<span style="font-size: 20px;">${icon}</span><span>${message}</span>`;
+            
+            // Add animation styles if not already present
+            if (!document.getElementById('notification-styles')) {
+                const style = document.createElement('style');
+                style.id = 'notification-styles';
+                style.textContent = `
+                    @keyframes slideInRight {
+                        from { 
+                            transform: translateX(450px); 
+                            opacity: 0; 
+                        }
+                        to { 
+                            transform: translateX(0); 
+                            opacity: 1; 
+                        }
+                    }
+                    @keyframes slideOutRight {
+                        from { 
+                            transform: translateX(0); 
+                            opacity: 1; 
+                        }
+                        to { 
+                            transform: translateX(450px); 
+                            opacity: 0; 
+                        }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+            
+            document.body.appendChild(notification);
+            
+            // Auto-remove after 6 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.4s ease-in-out';
+                setTimeout(() => {
+                    notification.remove();
+                }, 400);
+            }, 6000);
+        }
+        
+        function downloadPDF() {
+            const admissionLetter = document.getElementById('admissionLetter');
+            const submitBtn = document.querySelector('.download-btn');
+            const originalText = submitBtn.innerHTML;
+            
+            // Show loading
+            submitBtn.innerHTML = '⏳ Generating PDF...';
+            submitBtn.disabled = true;
+            
+            // Create a clone of the admission letter for PDF generation
+            const letterClone = admissionLetter.cloneNode(true);
+            
+            // Hide the download button in the PDF
+            const btnInClone = letterClone.querySelector('.download-btn');
+            if (btnInClone) {
+                btnInClone.style.display = 'none';
+            }
+            
+            // Use html2pdf for professional PDF generation - Single Page Only
+            const opt = {
+                margin: [5, 5, 5, 5], // Minimal margins for single page fit
+                filename: `Admission_Letter_${currentID.replace(/\//g, '_')}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { 
+                    scale: 2,
+                    useCORS: true,
+                    letterRendering: true,
+                    scrollY: 0,
+                    windowWidth: 800,
+                    height: admissionLetter.scrollHeight
+                },
+                jsPDF: { 
+                    unit: 'mm', 
+                    format: 'a4', 
+                    orientation: 'portrait',
+                    compress: true,
+                    hotfixes: ['px_scaling']
+                },
+                pagebreak: { mode: 'avoid-all' } // Force single page
+            };
+            
+            // Generate PDF and force download
+            html2pdf().set(opt).from(letterClone).save()
+                .then(() => {
+                    showNotification('📥 Admission letter downloaded successfully!', 'success');
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                })
+                .catch(error => {
+                    console.error('PDF generation error:', error);
+                    showNotification('❌ Failed to generate PDF. Please use browser print instead.', 'error');
+                    // Fallback to print
+                    window.print();
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="My Top 5 Favorite Things - Movies, Foods, Activities and Genres.">
+    <title>My Top 5 Favorite Things - Department of Computing and Informatics</title>
+    <style>
+        /* ===== CSS VARIABLES FOR CONSISTENCY ===== */
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #3b82f6;
+            --accent-color: #1e40af;
+            --text-dark: #2c3e50;
+            --text-light: #555555;
+            --text-muted: #7f8c8d;
+            --bg-light: #f8f9fa;
+            --bg-white: #ffffff;
+            --border-color: #e0e0e0;
+            --shadow-light: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-medium: 0 4px 12px rgba(0,0,0,0.12);
+            --transition: all 0.3s ease;
+            --spacing-xs: 10px;
+            --spacing-sm: 20px;
+            --spacing-md: 30px;
+            --spacing-lg: 40px;
+        }
+        
+        /* ===== RESET & BASE STYLES ===== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        /* Skip link for accessibility */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--secondary-color);
+            color: white;
+            padding: 8px 16px;
+            text-decoration: none;
+            font-weight: 600;
+            z-index: 9999;
+            transition: var(--transition);
+        }
+        .skip-link:focus {
+            top: 0;
+            outline: 3px solid #f39c12;
+            outline-offset: 2px;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        /* ===== TYPOGRAPHY ===== */
+        h1, h2, h3 { font-weight: 600; line-height: 1.3; }
+        h1 { font-size: 2.25rem; }
+        h2 { font-size: 1.875rem; }
+        p { margin-bottom: var(--spacing-xs); color: var(--text-light); }
+        
+        /* ===== HEADER & LOGO ===== */
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            color: white;
+            padding: var(--spacing-lg) 0;
+            text-align: center;
+            box-shadow: var(--shadow-medium);
+        }
+        .logo-container {
+            margin-bottom: var(--spacing-sm);
+        }
+        .logo-container img {
+            max-width: 250px;
+            height: auto;
+            border-radius: 50%;
+            background-color: white;
+            padding: 12px;
+            box-shadow: var(--shadow-medium);
+            transition: transform var(--transition);
+        }
+        .logo-container img:hover {
+            transform: scale(1.05);
+        }
+        header h1 {
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+        header p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1rem;
+            font-weight: 300;
+        }
+        
+        /* ===== NAVIGATION ===== */
+        nav {
+            background-color: var(--secondary-color);
+            padding: var(--spacing-sm) 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            padding: 8px 16px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            border-radius: 5px;
+            transition: var(--transition);
+            display: inline-block;
+        }
+        nav a:hover,
+        nav a:focus {
+            background-color: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+            outline: 2px solid #f39c12;
+            outline-offset: 2px;
+        }
+        
+        /* ===== CONTAINER & SECTIONS ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--spacing-lg) var(--spacing-sm);
+        }
+        .page-title {
+            background-color: var(--bg-white);
+            padding: var(--spacing-lg);
+            border-radius: 12px;
+            box-shadow: var(--shadow-light);
+            margin-bottom: var(--spacing-md);
+            text-align: center;
+        }
+        .page-title h2 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: var(--spacing-xs);
+        }
+        .page-title p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        /* ===== LISTS GRID ===== */
+        .lists-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: var(--spacing-md);
+        }
+        .list-card {
+            background-color: var(--bg-white);
+            padding: var(--spacing-lg);
+            border-radius: 12px;
+            box-shadow: var(--shadow-light);
+            transition: var(--transition);
+        }
+        .list-card:hover {
+            box-shadow: var(--shadow-medium);
+            transform: translateY(-4px);
+        }
+        .list-card h2 {
+            color: var(--primary-color);
+            margin-bottom: var(--spacing-md);
+            padding-bottom: var(--spacing-xs);
+            border-bottom: 3px solid var(--secondary-color);
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .list-card.ordered h2::before {
+            content: "🔢";
+            font-size: 28px;
+        }
+        .list-card.unordered h2::before {
+            content: "📋";
+            font-size: 28px;
+        }
+        .list-card ol,
+        .list-card ul {
+            padding-left: var(--spacing-sm);
+        }
+        .list-card li {
+            padding: 14px 18px;
+            margin-bottom: 10px;
+            background-color: var(--bg-light);
+            border-radius: 6px;
+            border-left: 4px solid var(--secondary-color);
+            transition: var(--transition);
+            color: var(--text-dark);
+        }
+        .list-card li:hover {
+            transform: translateX(8px);
+            background-color: #e8f4f8;
+            box-shadow: var(--shadow-light);
+        }
+        .list-card ol li {
+            list-style-position: inside;
+            padding-left: var(--spacing-sm);
+        }
+        .list-card ol li::marker {
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+        .list-card ul li {
+            list-style-type: none;
+            position: relative;
+            padding-left: 40px;
+        }
+        .list-card ul li::before {
+            content: "•";
+            color: var(--secondary-color);
+            font-weight: bold;
+            font-size: 24px;
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        /* ===== FOOTER ===== */
+        footer {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            color: white;
+            text-align: center;
+            padding: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+        footer p {
+            color: rgba(255,255,255,0.9);
+            margin: 0;
+        }
+        
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            /* Typography adjustments */
+            h1 { font-size: 1.75rem; }
+            h2 { font-size: 1.5rem; }
+            .page-title h2 { font-size: 1.5rem; }
+            
+            /* Navigation becomes vertical */
+            nav {
+                padding: var(--spacing-sm);
+            }
+            nav a {
+                display: block;
+                margin: 8px 0;
+                width: 100%;
+            }
+            
+            /* Adjust spacing */
+            .container {
+                padding: var(--spacing-md) var(--spacing-sm);
+            }
+            .page-title,
+            .list-card {
+                padding: var(--spacing-md);
+            }
+            
+            /* Lists grid becomes single column */
+            .lists-grid {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-sm);
+            }
+            
+            /* Logo size adjustment */
+            .logo-container img {
+                max-width: 180px;
+            }
+            
+            /* Header adjustments */
+            header {
+                padding: var(--spacing-md) 0;
+            }
+            header h1 {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            /* Further reduce font sizes */
+            h1 { font-size: 1.5rem; }
+            h2 { font-size: 1.25rem; }
+            
+            /* Smaller logo */
+            .logo-container img {
+                max-width: 150px;
+            }
+            
+            /* Compact navigation */
+            nav a {
+                font-size: 0.85rem;
+                padding: 10px 12px;
+                margin: 5px 0;
+            }
+            
+            /* Reduce icon size */
+            .list-card h2::before {
+                font-size: 22px;
+            }
+        }
+        
+        /* ===== PRINT STYLES ===== */
+        @media print {
+            nav {
+                display: none;
+            }
+            body {
+                background: white;
+                font-size: 12pt;
+            }
+            .container {
+                max-width: 100%;
+            }
+            .list-card {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <header role="banner">
+        <div class="logo-container">
+            <img src="Logo.png.png" alt="Bugema University Official Logo">
+        </div>
+        <h1>My Top 5 Favorite Things</h1>
+        <p>Department of Computing and Informatics</p>
+    </header>
+    
+    <nav role="navigation" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about Department.html">About</a>
+        <a href="staff.html">Staff</a>
+        <a href="portal.html">Student Portal</a>
+        <a href="about Department.html#departments">Departments</a>
+        <a href="about Department.html#programs">Programs</a>
+        <a href="about Department.html#research">Research</a>
+        <a href="admission.html">Admissions</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+    
+    <div class="container" id="main-content" role="main">
+        <div class="page-title" role="article">
+            <h2>Personal Favorites</h2>
+            <p>A showcase of different HTML list types - ordered lists for ranked items and unordered lists for collections.</p>
+        </div>
+        
+        <div class="lists-grid" role="region" aria-label="Favorite things lists">
+            <div class="list-card ordered" role="article" aria-labelledby="movies-heading">
+                <h2 id="movies-heading">Top 5 Favorite Movies</h2>
+                <ol>
+                    <li>The Shawshank Redemption</li>
+                    <li>The Dark Knight</li>
+                    <li>Inception</li>
+                    <li>Forrest Gump</li>
+                    <li>The Matrix</li>
+                </ol>
+            </div>
+            
+            <div class="list-card ordered" role="article" aria-labelledby="foods-heading">
+                <h2 id="foods-heading">Top 5 Favorite Foods</h2>
+                <ol>
+                    <li>Pizza</li>
+                    <li>Sushi</li>
+                    <li>Pasta</li>
+                    <li>Tacos</li>
+                    <li>Ice Cream</li>
+                </ol>
+            </div>
+            
+            <div class="list-card unordered" role="article" aria-labelledby="activities-heading">
+                <h2 id="activities-heading">Things I Enjoy Doing</h2>
+                <ul>
+                    <li>Watching movies</li>
+                    <li>Trying new restaurants</li>
+                    <li>Playing video games</li>
+                    <li>Reading books</li>
+                    <li>Traveling to new places</li>
+                </ul>
+            </div>
+            
+            <div class="list-card unordered" role="article" aria-labelledby="genres-heading">
+                <h2 id="genres-heading">My Favorite Genres</h2>
+                <ul>
+                    <li>Science Fiction</li>
+                    <li>Action</li>
+                    <li>Drama</li>
+                    <li>Comedy</li>
+                    <li>Documentary</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+        <!-- Canonical footer include from includes/footer.html -->
+        <!-- Canonical footer include — professional two-line footer with details -->
+        <footer class="site-footer" itemscope itemtype="https://schema.org/Organization" aria-label="Site footer" style="background:linear-gradient(135deg,#1e3a8a 0%,#1e40af 100%);color:#fff;padding:20px 18px;margin-top:28px;border-top:4px solid rgba(255,255,255,0.03);">
+            <div style="max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;font-family:Segoe UI,system-ui,sans-serif;">
+
+                <!-- Left: University primary line and small details -->
+                <div style="flex:1;min-width:260px;">
+                    <div style="font-size:18px;font-weight:700;line-height:1;">&copy; 2026 Bugema University</div>
+                    <div style="margin-top:6px;font-size:13px;opacity:0.95;">Department of Computing &amp; Informatics — School of Science &amp; Technology</div>
+                    <div style="margin-top:8px;font-size:13px;color:rgba(255,255,255,0.9);">
+                        <span style="display:inline-flex;align-items:center;gap:8px;">
+                            <!-- location -->
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#fff" opacity="0.95"/><circle cx="12" cy="9" r="2.5" fill="#1e3a8a"/></svg>
+                            Block A, Bugema University, Kampala, Uganda
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Right: Valdy's line + contact & social -->
+                <div style="flex:0 0 320px;min-width:220px;text-align:right;">
+                    <div style="font-size:15px;font-weight:700;line-height:1;">Valdy Mawete Authentic</div>
+                    <div style="margin-top:6px;font-size:13px;opacity:0.95;">Web &amp; UX • <a href="mailto:authenticmawete@gmail.com" style="color:#fff;text-decoration:underline;">authenticmawete@gmail.com</a></div>
+                    <div style="margin-top:8px;display:flex;gap:10px;justify-content:flex-end;align-items:center;">
+                        <a href="https://facebook.com/ValdyMaweteAuthentic" aria-label="Facebook" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M22 12.07C22 6.48 17.52 2 11.93 2S2 6.48 2 12.07c0 4.99 3.66 9.13 8.44 9.93v-7.03H7.9v-2.9h2.54V9.41c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.45h-1.25c-1.23 0-1.61.77-1.61 1.56v1.88h2.74l-.44 2.9h-2.3V22c4.78-.8 8.44-4.94 8.44-9.93z"/></svg>
+                        </a>
+                        <a href="https://instagram.com/ValdyMaweteAuthentic" aria-label="Instagram" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm5 6.5A4.5 4.5 0 106 13a4.5 4.5 0 006-4.5zm4.8-2.3a1.2 1.2 0 11-2.4 0 1.2 1.2 0 012.4 0z"/></svg>
+                        </a>
+                        <a href="https://x.com/ValdyMaweteAuthentic" aria-label="X (Twitter)" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M22.46 6c-.77.35-1.6.58-2.46.69a4.3 4.3 0 001.88-2.37 8.6 8.6 0 01-2.72 1.04 4.28 4.28 0 00-7.3 3.9A12.14 12.14 0 013 4.79a4.28 4.28 0 001.33 5.71 4.24 4.24 0 01-1.94-.54v.05a4.28 4.28 0 003.43 4.2 4.3 4.3 0 01-1.93.07 4.28 4.28 0 003.99 2.97A8.6 8.6 0 012 19.54a12.12 12.12 0 006.56 1.92c7.88 0 12.2-6.53 12.2-12.2v-.56A8.7 8.7 0 0024 5.6a8.4 8.4 0 01-2.54.7z"/></svg>
+                        </a>
+                        <a href="https://www.threads.net/@ValdyMaweteAuthentic" aria-label="Threads" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M12 2C7.03 2 3 6.03 3 11c0 4.97 4.03 9 9 9s9-4.03 9-9c0-4.97-4.03-9-9-9zm1 13h-2v-2h2v2zm0-4h-2V7h2v4z"/></svg>
+                        </a>
+                        <a href="https://linkedin.com/in/ValdyMaweteAuthentic" aria-label="LinkedIn" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.5 8h4V24h-4V8zm7.5 0h3.8v2.2h.1c.5-1 1.8-2.2 3.7-2.2 4 0 4.7 2.6 4.7 6v10H17v-8.7c0-2.1 0-4.9-3-4.9-3 0-3.5 2.2-3.5 4.6V24H8V8z"/></svg>
+                        </a>
+                        <a href="https://github.com/valdymawete3012" aria-label="GitHub" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.38 7.86 10.9.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.38-3.88-1.38-.53-1.35-1.3-1.71-1.3-1.71-1.06-.73.08-.72.08-.72 1.18.08 1.8 1.22 1.8 1.22 1.04 1.78 2.73 1.27 3.4.97.11-.76.41-1.27.74-1.56-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .98-.31 3.2 1.19a11.1 11.1 0 012.92-.39c.99 0 1.98.13 2.92.39 2.22-1.5 3.2-1.19 3.2-1.19.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.68.42.36.8 1.07.8 2.16 0 1.56-.01 2.82-.01 3.2 0 .3.21.66.79.55A10.5 10.5 0 0023.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
+                        </a>
+                    </div>
+
+                    <div style="margin-top:8px;font-size:13px;color:rgba(255,255,255,0.9);">
+                        Email: <a href="mailto:authenticmawete@gmail.com" style="color:#fff;text-decoration:underline;">authenticmawete@gmail.com</a>
+                        &nbsp;|&nbsp;
+                        WhatsApp: <a href="https://wa.me/256781647556" style="color:#fff;text-decoration:underline;">+256 781 647 556</a>
+                        &nbsp;|&nbsp;
+                        Phone: <a href="tel:+256781647556" style="color:#fff;text-decoration:underline;">+256 781 647 556</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Small accessibility + hover styles scoped to footer -->
+            <style>
+                .site-footer a{transition:transform .12s ease,opacity .12s ease}
+                .site-footer a:focus,.site-footer a:hover{transform:translateY(-2px);opacity:0.96}
+                .site-footer a:focus{outline:3px solid rgba(255,255,255,0.18);outline-offset:4px;border-radius:6px}
+                @media (max-width:640px){
+                    .site-footer div[style*="flex:0 0 320px"]{text-align:center;flex:1}
+                    .site-footer div[style*="flex:0 0 320px"] > div{justify-content:center}
+                }
+            </style>
+
+        </footer>

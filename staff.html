@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Meet our expert lecturers and researchers in the Department of Computing and Informatics at Bugema University.">
+    <title>Staff - Department of Computing and Informatics</title>
+    <style>
+        /* ===== CSS VARIABLES FOR CONSISTENCY ===== */
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #3b82f6;
+            --accent-color: #1e40af;
+            --text-dark: #2c3e50;
+            --text-light: #555555;
+            --text-muted: #7f8c8d;
+            --bg-light: #f8f9fa;
+            --bg-white: #ffffff;
+            --border-color: #e0e0e0;
+            --shadow-light: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-medium: 0 4px 12px rgba(0,0,0,0.12);
+            --transition: all 0.3s ease;
+            --spacing-xs: 10px;
+            --spacing-sm: 20px;
+            --spacing-md: 30px;
+            --spacing-lg: 40px;
+            --spacing-xl: 60px;
+        }
+        
+        /* ===== RESET & BASE STYLES ===== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        /* Skip link for accessibility */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--secondary-color);
+            color: white;
+            padding: 8px 16px;
+            text-decoration: none;
+            font-weight: 600;
+            z-index: 9999;
+            transition: top 0.3s;
+        }
+        .skip-link:focus {
+            top: 0;
+            outline: 3px solid #f39c12;
+            outline-offset: 2px;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        /* ===== TYPOGRAPHY ===== */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: var(--spacing-sm);
+            color: var(--primary-color);
+        }
+        h1 { font-size: 3rem; }
+        h2 { font-size: 2.25rem; }
+        h3 { font-size: 1.5rem; }
+        p {
+            margin-bottom: var(--spacing-xs);
+            color: var(--text-light);
+        }
+        
+        /* ===== HEADER & LOGO ===== */
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            color: white;
+            padding: var(--spacing-lg) 0;
+            text-align: center;
+            box-shadow: var(--shadow-medium);
+        }
+        .logo-container {
+            margin-bottom: var(--spacing-sm);
+        }
+        .logo-container img {
+            max-width: 250px;
+            height: auto;
+            border-radius: 50%;
+            background-color: white;
+            padding: 12px;
+            box-shadow: var(--shadow-medium);
+            transition: transform var(--transition);
+        }
+        .logo-container img:hover {
+            transform: scale(1.05);
+        }
+        header h1 {
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        header p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.3rem;
+            font-weight: 300;
+        }
+        
+        /* ===== NAVIGATION ===== */
+        nav {
+            background-color: var(--secondary-color);
+            padding: var(--spacing-sm) 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            padding: 8px 16px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            border-radius: 5px;
+            transition: var(--transition);
+            display: inline-block;
+        }
+        nav a:hover,
+        nav a:focus {
+            background-color: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+            outline: 2px solid #f39c12;
+            outline-offset: 2px;
+        }
+        
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: var(--spacing-xl) var(--spacing-sm);
+            text-align: center;
+        }
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-md);
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 800px;
+            margin: 0 auto;
+            color: rgba(255,255,255,0.95);
+            line-height: 1.8;
+        }
+        
+        /* ===== CONTAINER & SECTIONS ===== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--spacing-lg) var(--spacing-sm);
+        }
+        
+        /* ===== STAFF GRID LAYOUT ===== */
+        .staff-section {
+            background-color: var(--bg-white);
+            padding: var(--spacing-lg);
+            border-radius: 12px;
+            box-shadow: var(--shadow-light);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .section-title h2 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+        
+        .staff-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-lg);
+        }
+        
+        /* ===== STAFF PROFILE CARD ===== */
+        .staff-card {
+            background: var(--bg-white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+        }
+        
+        .staff-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .staff-photo {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .staff-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .staff-card:hover .staff-photo img {
+            transform: scale(1.05);
+        }
+        
+        .staff-photo-placeholder {
+            color: white;
+            font-size: 5rem;
+            opacity: 0.3;
+        }
+        
+        .staff-info {
+            padding: var(--spacing-lg);
+        }
+        
+        .staff-name {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        
+        .staff-title {
+            color: var(--secondary-color);
+            font-size: 1rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        .staff-details {
+            margin-top: var(--spacing-sm);
+        }
+        
+        .detail-group {
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .detail-label::before {
+            content: "▸";
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+        }
+        
+        .detail-content {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            padding-left: 20px;
+        }
+        
+        .detail-content ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .detail-content li {
+            padding: 4px 0;
+            position: relative;
+            padding-left: 15px;
+        }
+        
+        .detail-content li::before {
+            content: "•";
+            color: var(--secondary-color);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        .contact-info {
+            background-color: var(--bg-light);
+            padding: var(--spacing-sm);
+            border-radius: 8px;
+            margin-top: var(--spacing-sm);
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+        }
+        
+        .contact-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .contact-icon {
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+        }
+        
+        /* ===== SECTION DIVIDER ===== */
+        .section-divider {
+            height: 2px;
+            background: linear-gradient(to right, var(--secondary-color), var(--primary-color));
+            margin: var(--spacing-xl) 0;
+            border: none;
+        }
+        
+        /* ===== FOOTER ===== */
+        footer {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            color: white;
+            text-align: center;
+            padding: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+        footer p {
+            color: rgba(255,255,255,0.9);
+            margin: 0;
+        }
+        
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 1024px) {
+            .staff-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            /* Typography adjustments */
+            h1 { font-size: 1.75rem; }
+            h2 { font-size: 1.5rem; }
+            .hero h2 { font-size: 1.75rem; }
+            .hero p { font-size: 1rem; }
+            
+            /* Navigation becomes vertical */
+            nav {
+                padding: var(--spacing-sm);
+            }
+            nav a {
+                display: block;
+                margin: 8px 0;
+                width: 100%;
+            }
+            
+            /* Adjust spacing */
+            .container {
+                padding: var(--spacing-md) var(--spacing-sm);
+            }
+            .staff-section {
+                padding: var(--spacing-md);
+            }
+            
+            /* Staff grid adjusts */
+            .staff-grid {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-md);
+            }
+            
+            /* Logo size adjustment */
+            .logo-container img {
+                max-width: 180px;
+            }
+            
+            /* Header adjustments */
+            header {
+                padding: var(--spacing-md) 0;
+            }
+            header h1 {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            /* Further reduce font sizes for mobile */
+            h1 { font-size: 1.5rem; }
+            h2 { font-size: 1.25rem; }
+            .hero h2 { font-size: 1.5rem; padding: 0 10px; }
+            .staff-name { font-size: 1.25rem; }
+            
+            /* Smaller logo on mobile */
+            .logo-container img {
+                max-width: 150px;
+            }
+            
+            /* Compact navigation */
+            nav a {
+                font-size: 0.85rem;
+                padding: 10px 12px;
+                margin: 5px 0;
+            }
+            
+            /* Adjust photo height */
+            .staff-photo {
+                height: 200px;
+            }
+        }
+        
+        /* ===== PRINT STYLES ===== */
+        @media print {
+            nav, .hero {
+                display: none;
+            }
+            body {
+                background: white;
+                font-size: 12pt;
+            }
+            .container {
+                max-width: 100%;
+            }
+            .staff-card {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <header role="banner">
+        <div class="logo-container">
+            <img src="Logo.png.png" alt="Bugema University Official Logo">
+        </div>
+        <h1>Bugema University</h1>
+        <p>Department of Computing and Informatics</p>
+    </header>
+    
+    <nav role="navigation" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about Department.html">About</a>
+        <a href="staff.html" aria-current="page">Staff</a>
+        <a href="portal.html">Student Portal</a>
+        <a href="about Department.html#departments">Departments</a>
+        <a href="about Department.html#programs">Programs</a>
+        <a href="about Department.html#research">Research</a>
+        <a href="admission.html">Admissions</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+    
+    <div class="hero" role="banner">
+        <h2>Our Distinguished Faculty</h2>
+        <p>Meet our expert lecturers and researchers who are shaping the future of computing and informatics through excellence in teaching and groundbreaking research.</p>
+    </div>
+    
+    <div class="container" id="main-content">
+        <!-- Lecturers Section -->
+        <section class="staff-section" role="region" aria-labelledby="lecturers-heading">
+            <div class="section-title">
+                <h2 id="lecturers-heading">Lecturers</h2>
+                <p>Expert educators dedicated to nurturing the next generation of tech leaders</p>
+            </div>
+            
+            <div class="staff-grid">
+                <!-- SSewankmbo Erma -->
+                <div class="staff-card">
+                    <div class="staff-photo">
+                        <img src="photo1.jpeg" alt="SSewankmbo Erma" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="staff-photo-placeholder" style="display: none;">👤</div>
+                    </div>
+                    <div class="staff-info">
+                        <h3 class="staff-name">SSewankmbo Erma</h3>
+                        <p class="staff-title">Lecturer</p>
+                        
+                        <div class="staff-details">
+                            <div class="detail-group">
+                                <div class="detail-label">Academic Qualifications</div>
+                                <div class="detail-content">
+                                    Ph.D. in Computer Science, MIT
+                                </div>
+                            </div>
+                            
+                            <div class="detail-group">
+                                <div class="detail-label">Research Interests</div>
+                                <div class="detail-content">
+                                    <ul>
+                                        <li>Artificial Intelligence</li>
+                                        <li>Machine Learning</li>
+                                        <li>Data Science</li>
+                                        <li>Neural Networks</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-group">
+                                <div class="detail-label">Publications</div>
+                                <div class="detail-content">
+                                    <ul>
+                                        <li>"Advanced Neural Network Architectures" - Journal of AI Research, 2024</li>
+                                        <li>"Machine Learning Applications in Healthcare" - International Conference on ML, 2023</li>
+                                        <li>"Deep Learning for Pattern Recognition" - IEEE Transactions, 2023</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-info">
+                                <div class="contact-item">
+                                    <span class="contact-icon">✉️</span>
+                                    <span>erma.ssewankambo@bugema.ac.ug</span>
+                                </div>
+                                <div class="contact-item">
+                                    <span class="contact-icon">📞</span>
+                                    <span>+256 700 000 001</span>
+                                </div>
+                                <div class="contact-item">
+                                    <span class="contact-icon">🏢</span>
+                                    <span>Office: Block A, Room 201</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Kitumba David -->
+                <div class="staff-card">
+                    <div class="staff-photo">
+                        <img src="Davidphoto.jpeg" alt="Kitumba David" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="staff-photo-placeholder" style="display: none;">👤</div>
+                    </div>
+                    <div class="staff-info">
+                        <h3 class="staff-name">Kitumba David</h3>
+                        <p class="staff-title">Software Engineer & Lecturer</p>
+                        
+                        <div class="staff-details">
+                            <div class="detail-group">
+                                <div class="detail-label">Academic Qualifications</div>
+                                <div class="detail-content">
+                                    Software Engineer
+                                </div>
+                            </div>
+                            
+                            <div class="detail-group">
+                                <div class="detail-label">Research Interests</div>
+                                <div class="detail-content">
+                                    <ul>
+                                        <li>Software Architecture</li>
+                                        <li>Cloud Computing</li>
+                                        <li>DevOps Practices</li>
+                                        <li>Agile Methodologies</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-group">
+                                <div class="detail-label">Publications</div>
+                                <div class="detail-content">
+                                    <ul>
+                                        <li>"Modern Software Development Practices" - Journal of Software Engineering, 2024</li>
+                                        <li>"Cloud-Native Application Design" - International Conference on Cloud Computing, 2023</li>
+                                        <li>"Microservices Architecture Patterns" - ACM SIGSOFT, 2023</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-info">
+                                <div class="contact-item">
+                                    <span class="contact-icon">✉️</span>
+                                    <span>david.kitumba@bugema.ac.ug</span>
+                                </div>
+                                <div class="contact-item">
+                                    <span class="contact-icon">📞</span>
+                                    <span>+256 700 000 002</span>
+                                </div>
+                                <div class="contact-item">
+                                    <span class="contact-icon">🏢</span>
+                                    <span>Office: Block A, Room 203</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Walusimbi Albert -->
+                <div class="staff-card">
+                    <div class="staff-photo">
+                        <img src="walusimbiphoto.jpeg" alt="Walusimbi Albert" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="staff-photo-placeholder" style="display: none;">👤</div>
+                    </div>
+                    <div class="staff-info">
+                        <h3 class="staff-name">Walusimbi Albert</h3>
+                        <p class="staff-title">Lecturer</p>
+                        
+                        <div class="staff-details">
+                            <div class="detail-group">
+                                <div class="detail-label">Academic Qualifications</div>
+                                <div class="detail-content">
+                                    Ph.D. in Networking
+                                </div>
+                            </div>
+                            
+                            <div class="detail-group">
+                                <div class="detail-label">Research Interests</div>
+                                <div class="detail-content">
+                                    <ul>
+                                        <li>Computer Networks</li>
+                                        <li>Distributed Systems</li>
+                                        <li>IoT and Edge Computing</li>
+                                        <li>5G/6G Networks</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-group">
+                                <div class="detail-label">Publications</div>
+                                <div class="detail-content">
+                                    <ul>
+                                        <li>"Next-Generation Network Architectures" - Nature Communications, 2024</li>
+                                        <li>"Distributed Computing in IoT Environments" - IEEE IoT Journal, 2024</li>
+                                        <li>"Edge Computing Optimization Strategies" - ACM Computing Surveys, 2023</li>
+                                        <li>"Network Protocol Design for 5G" - IEEE Transactions on Networking, 2023</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-info">
+                                <div class="contact-item">
+                                    <span class="contact-icon">✉️</span>
+                                    <span>albert.walusimbi@bugema.ac.ug</span>
+                                </div>
+                                <div class="contact-item">
+                                    <span class="contact-icon">📞</span>
+                                    <span>+256 700 000 004</span>
+                                </div>
+                                <div class="contact-item">
+                                    <span class="contact-icon">🏢</span>
+                                    <span>Office: Block A, Room 204</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <hr class="section-divider">
+        
+        <!-- Senior Researchers Section -->
+        <section class="staff-section" role="region" aria-labelledby="researchers-heading">
+            <div class="section-title">
+                <h2 id="researchers-heading">Senior Researchers</h2>
+                <p>Leading experts driving innovation and advancing knowledge in computing and informatics</p>
+            </div>
+            
+            <div class="staff-grid">
+                <!-- Kwemoi Lordflick -->
+                <div class="staff-card">
+                    <div class="staff-photo">
+                        <img src="Kwemoiphoto.jpeg" alt="Kwemoi Lordflick" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="staff-photo-placeholder" style="display: none;">👤</div>
+                    </div>
+                    <div class="staff-info">
+                        <h3 class="staff-name">Kwemoi Lordflick</h3>
+                        <p class="staff-title">Senior Researcher</p>
+                        
+                        <div class="staff-details">
+                            <div class="detail-group">
+                                <div class="detail-label">Academic Qualifications</div>
+                                <div class="detail-content">
+                                    Ph.D. in Information Technology
+                                </div>
+                            </div>
+                            
+                            <div class="detail-group">
+                                <div class="detail-label">Research Interests</div>
+                                <div class="detail-content">
+                                    <ul>
+                                        <li>Network Security</li>
+                                        <li>IT Infrastructure</li>
+                                        <li>System Administration</li>
+                                        <li>Cybersecurity</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-group">
+                                <div class="detail-label">Publications</div>
+                                <div class="detail-content">
+                                    <ul>
+                                        <li>"Enterprise IT Infrastructure Management" - Journal of IT Management, 2024</li>
+                                        <li>"Network Security Best Practices" - International Security Conference, 2023</li>
+                                        <li>"Cloud Infrastructure Optimization" - IEEE Cloud Computing, 2023</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-info">
+                                <div class="contact-item">
+                                    <span class="contact-icon">✉️</span>
+                                    <span>lordflick.kwemoi@bugema.ac.ug</span>
+                                </div>
+                                <div class="contact-item">
+                                    <span class="contact-icon">📞</span>
+                                    <span>+256 700 000 003</span>
+                                </div>
+                                <div class="contact-item">
+                                    <span class="contact-icon">🏢</span>
+                                    <span>Office: Research Block, Room 105</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Luwalo Enock -->
+                <div class="staff-card">
+                    <div class="staff-photo">
+                        <img src="LuwaloEnockphoto.jpg" alt="Luwalo Enock" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="staff-photo-placeholder" style="display: none;">👤</div>
+                    </div>
+                    <div class="staff-info">
+                        <h3 class="staff-name">Luwalo Enock</h3>
+                        <p class="staff-title">Senior Researcher</p>
+                        
+                        <div class="staff-details">
+                            <div class="detail-group">
+                                <div class="detail-label">Academic Qualifications</div>
+                                <div class="detail-content">
+                                    Engineer in Software
+                                </div>
+                            </div>
+                            
+                            <div class="detail-group">
+                                <div class="detail-label">Research Interests</div>
+                                <div class="detail-content">
+                                    <ul>
+                                        <li>Software Engineering</li>
+                                        <li>Requirements Engineering</li>
+                                        <li>Software Testing & QA</li>
+                                        <li>Formal Methods</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-group">
+                                <div class="detail-label">Publications</div>
+                                <div class="detail-content">
+                                    <ul>
+                                        <li>"Advanced Software Verification Techniques" - Journal of Systems and Software, 2024</li>
+                                        <li>"Model-Driven Software Development" - IEEE Software, 2024</li>
+                                        <li>"Automated Testing Frameworks" - International Conference on Software Engineering, 2023</li>
+                                        <li>"Quality Assurance in Agile Development" - ACM SIGSOFT, 2023</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-info">
+                                <div class="contact-item">
+                                    <span class="contact-icon">✉️</span>
+                                    <span>enock.luwalo@bugema.ac.ug</span>
+                                </div>
+                                <div class="contact-item">
+                                    <span class="contact-icon">📞</span>
+                                    <span>+256 700 000 005</span>
+                                </div>
+                                <div class="contact-item">
+                                    <span class="contact-icon">🏢</span>
+                                    <span>Office: Research Block, Room 302</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        </section>
+
+        <hr class="section-divider">
+
+        <!-- Profiles Section (moved from profile page) -->
+        <section class="staff-section" role="region" aria-labelledby="profiles-heading">
+            <div class="section-title">
+                <h2 id="profiles-heading">Student & Profile Highlights</h2>
+                <p>Selected student and profile highlights from the department community</p>
+            </div>
+
+            <div class="staff-grid">
+                <!-- Valdy Mawete Tutala (migrated from profile page) -->
+                <div class="staff-card">
+                    <div class="staff-photo">
+                        <img src="AdobeExpressPhotos_9f5a5e2e8a864ab09198f2d32eb97544_CopyEdited.jpg" alt="Valdy Mawete Tutala - Computer Science Student" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="staff-photo-placeholder" style="display: none;">👤</div>
+                    </div>
+                    <div class="staff-info">
+                        <h3 class="staff-name">Valdy Mawete Tutala</h3>
+                        <p class="staff-title">Computer Science Student</p>
+
+                        <div class="staff-details">
+                            <div class="detail-group">
+                                <div class="detail-label">About</div>
+                                <div class="detail-content">
+                                    <p>I am a dedicated student passionate about technology and innovation. With a strong interest in software development and problem-solving, I continuously seek opportunities to expand my knowledge and skills in the ever-evolving tech landscape. I am known for being curious, creative, and committed to personal growth.</p>
+                                    <p>As a student of the Department of Computing and Informatics at Bugema University, I am dedicated to learning and applying cutting-edge technologies to solve real-world problems. I enjoy collaborating with peers on projects and sharing knowledge with others in the tech community.</p>
+                                </div>
+                            </div>
+
+                            <div class="detail-group">
+                                <div class="detail-label">Skills</div>
+                                <div class="detail-content">
+                                    <ul>
+                                        <li>HTML &amp; CSS Web Development</li>
+                                        <li>JavaScript Programming</li>
+                                        <li>Problem Solving</li>
+                                        <li>Database Management</li>
+                                        <li>Team Collaboration</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="detail-group">
+                                <div class="detail-label">Hobbies</div>
+                                <div class="detail-content">
+                                    <ul>
+                                        <li>Coding and programming</li>
+                                        <li>Reading tech blogs and articles</li>
+                                        <li>Playing video games</li>
+                                        <li>Exploring new technologies</li>
+                                        <li>Photography</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="contact-info">
+                                <div class="contact-item">
+                                    <span class="contact-icon">✉️</span>
+                                    <span><a href="mailto:authenticmawete@gmail.com">authenticmawete@gmail.com</a></span>
+                                </div>
+                                <div class="contact-item">
+                                    <span class="contact-icon">📞</span>
+                                    <span><a href="tel:+256781647556">+256 781647556</a></span>
+                                </div>
+                                <div class="contact-item">
+                                    <span class="contact-icon">🔗</span>
+                                    <span>
+                                        <a href="https://github.com/valdymawete3012" target="_blank">GitHub</a> •
+                                        <a href="https://linkedin.com/in/ValdyMaweteAuthentic" target="_blank">LinkedIn</a>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+        <!-- Canonical footer include from includes/footer.html -->
+        <!-- Canonical footer include — professional two-line footer with details -->
+        <footer class="site-footer" itemscope itemtype="https://schema.org/Organization" aria-label="Site footer" style="background:linear-gradient(135deg,#1e3a8a 0%,#1e40af 100%);color:#fff;padding:20px 18px;margin-top:28px;border-top:4px solid rgba(255,255,255,0.03);">
+            <div style="max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;font-family:Segoe UI,system-ui,sans-serif;">
+
+                <!-- Left: University primary line and small details -->
+                <div style="flex:1;min-width:260px;">
+                    <div style="font-size:18px;font-weight:700;line-height:1;">&copy; 2026 Bugema University</div>
+                    <div style="margin-top:6px;font-size:13px;opacity:0.95;">Department of Computing &amp; Informatics — School of Science &amp; Technology</div>
+                    <div style="margin-top:8px;font-size:13px;color:rgba(255,255,255,0.9);">
+                        <span style="display:inline-flex;align-items:center;gap:8px;">
+                            <!-- location -->
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#fff" opacity="0.95"/><circle cx="12" cy="9" r="2.5" fill="#1e3a8a"/></svg>
+                            Block A, Bugema University, Kampala, Uganda
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Right: Valdy's line + contact & social -->
+                <div style="flex:0 0 320px;min-width:220px;text-align:right;">
+                    <div style="font-size:15px;font-weight:700;line-height:1;">Valdy Mawete Authentic</div>
+                    <div style="margin-top:6px;font-size:13px;opacity:0.95;">Web &amp; UX • <a href="mailto:authenticmawete@gmail.com" style="color:#fff;text-decoration:underline;">authenticmawete@gmail.com</a></div>
+                    <div style="margin-top:8px;display:flex;gap:10px;justify-content:flex-end;align-items:center;">
+                        <a href="https://facebook.com/ValdyMaweteAuthentic" aria-label="Facebook" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M22 12.07C22 6.48 17.52 2 11.93 2S2 6.48 2 12.07c0 4.99 3.66 9.13 8.44 9.93v-7.03H7.9v-2.9h2.54V9.41c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.45h-1.25c-1.23 0-1.61.77-1.61 1.56v1.88h2.74l-.44 2.9h-2.3V22c4.78-.8 8.44-4.94 8.44-9.93z"/></svg>
+                        </a>
+                        <a href="https://instagram.com/ValdyMaweteAuthentic" aria-label="Instagram" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm5 6.5A4.5 4.5 0 106 13a4.5 4.5 0 006-4.5zm4.8-2.3a1.2 1.2 0 11-2.4 0 1.2 1.2 0 012.4 0z"/></svg>
+                        </a>
+                        <a href="https://x.com/ValdyMaweteAuthentic" aria-label="X (Twitter)" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M22.46 6c-.77.35-1.6.58-2.46.69a4.3 4.3 0 001.88-2.37 8.6 8.6 0 01-2.72 1.04 4.28 4.28 0 00-7.3 3.9A12.14 12.14 0 013 4.79a4.28 4.28 0 001.33 5.71 4.24 4.24 0 01-1.94-.54v.05a4.28 4.28 0 003.43 4.2 4.3 4.3 0 01-1.93.07 4.28 4.28 0 003.99 2.97A8.6 8.6 0 012 19.54a12.12 12.12 0 006.56 1.92c7.88 0 12.2-6.53 12.2-12.2v-.56A8.7 8.7 0 0024 5.6a8.4 8.4 0 01-2.54.7z"/></svg>
+                        </a>
+                        <a href="https://www.threads.net/@ValdyMaweteAuthentic" aria-label="Threads" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M12 2C7.03 2 3 6.03 3 11c0 4.97 4.03 9 9 9s9-4.03 9-9c0-4.97-4.03-9-9-9zm1 13h-2v-2h2v2zm0-4h-2V7h2v4z"/></svg>
+                        </a>
+                        <a href="https://linkedin.com/in/ValdyMaweteAuthentic" aria-label="LinkedIn" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.5 8h4V24h-4V8zm7.5 0h3.8v2.2h.1c.5-1 1.8-2.2 3.7-2.2 4 0 4.7 2.6 4.7 6v10H17v-8.7c0-2.1 0-4.9-3-4.9-3 0-3.5 2.2-3.5 4.6V24H8V8z"/></svg>
+                        </a>
+                        <a href="https://github.com/valdymawete3012" aria-label="GitHub" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.38 7.86 10.9.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.38-3.88-1.38-.53-1.35-1.3-1.71-1.3-1.71-1.06-.73.08-.72.08-.72 1.18.08 1.8 1.22 1.8 1.22 1.04 1.78 2.73 1.27 3.4.97.11-.76.41-1.27.74-1.56-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .98-.31 3.2 1.19a11.1 11.1 0 012.92-.39c.99 0 1.98.13 2.92.39 2.22-1.5 3.2-1.19 3.2-1.19.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.68.42.36.8 1.07.8 2.16 0 1.56-.01 2.82-.01 3.2 0 .3.21.66.79.55A10.5 10.5 0 0023.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
+                        </a>
+                    </div>
+
+                    <div style="margin-top:8px;font-size:13px;color:rgba(255,255,255,0.9);">
+                        Email: <a href="mailto:authenticmawete@gmail.com" style="color:#fff;text-decoration:underline;">authenticmawete@gmail.com</a>
+                        &nbsp;|&nbsp;
+                        WhatsApp: <a href="https://wa.me/256781647556" style="color:#fff;text-decoration:underline;">+256 781 647 556</a>
+                        &nbsp;|&nbsp;
+                        Phone: <a href="tel:+256781647556" style="color:#fff;text-decoration:underline;">+256 781 647 556</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Small accessibility + hover styles scoped to footer -->
+            <style>
+                .site-footer a{transition:transform .12s ease,opacity .12s ease}
+                .site-footer a:focus,.site-footer a:hover{transform:translateY(-2px);opacity:0.96}
+                .site-footer a:focus{outline:3px solid rgba(255,255,255,0.18);outline-offset:4px;border-radius:6px}
+                @media (max-width:640px){
+                    .site-footer div[style*="flex:0 0 320px"]{text-align:center;flex:1}
+                    .site-footer div[style*="flex:0 0 320px"] > div{justify-content:center}
+                }
+            </style>
+
+        </footer>
+</body>
+</html>

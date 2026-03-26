@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about the Department of Computing and Informatics at Bugema University - our mission, vision, programs, and research initiatives.">
+    <title>About - Department of Computing and Informatics</title>
+    <style>
+        /* ===== CSS VARIABLES FOR CONSISTENCY ===== */
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #3b82f6;
+            --accent-color: #1e40af;
+            --text-dark: #2c3e50;
+            --text-light: #555555;
+            --text-muted: #7f8c8d;
+            --bg-light: #f8f9fa;
+            --bg-white: #ffffff;
+            --border-color: #e0e0e0;
+            --shadow-light: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-medium: 0 4px 12px rgba(0,0,0,0.12);
+            --transition: all 0.3s ease;
+            --spacing-xs: 10px;
+            --spacing-sm: 20px;
+            --spacing-md: 30px;
+            --spacing-lg: 40px;
+            --spacing-xl: 60px;
+        }
+        
+        /* ===== RESET & BASE STYLES ===== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        /* Skip link for accessibility */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--secondary-color);
+            color: white;
+            padding: 8px 16px;
+            text-decoration: none;
+            font-weight: 600;
+            z-index: 9999;
+            transition: top 0.3s;
+        }
+        .skip-link:focus {
+            top: 0;
+            outline: 3px solid #f39c12;
+            outline-offset: 2px;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        /* ===== TYPOGRAPHY ===== */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: var(--spacing-sm);
+            color: var(--primary-color);
+        }
+        h1 { font-size: 3rem; }
+        h2 { font-size: 2.25rem; }
+        h3 { font-size: 1.5rem; }
+        p {
+            margin-bottom: var(--spacing-xs);
+            color: var(--text-light);
+        }
+        small {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+        
+        /* ===== HEADER & LOGO ===== */
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            color: white;
+            padding: var(--spacing-lg) 0;
+            text-align: center;
+            box-shadow: var(--shadow-medium);
+        }
+        .logo-container {
+            margin-bottom: var(--spacing-sm);
+        }
+        .logo-container img {
+            max-width: 250px;
+            height: auto;
+            border-radius: 50%;
+            background-color: white;
+            padding: 12px;
+            box-shadow: var(--shadow-medium);
+            transition: transform var(--transition);
+        }
+        .logo-container img:hover {
+            transform: scale(1.05);
+        }
+        header h1 {
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        header p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.3rem;
+            font-weight: 300;
+        }
+        
+        /* ===== NAVIGATION ===== */
+        nav {
+            background-color: var(--secondary-color);
+            padding: var(--spacing-sm) 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            padding: 8px 16px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            border-radius: 5px;
+            transition: var(--transition);
+            display: inline-block;
+        }
+        nav a:hover,
+        nav a:focus {
+            background-color: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+            outline: 2px solid #f39c12;
+            outline-offset: 2px;
+        }
+        
+        /* ===== CONTAINER & SECTIONS ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--spacing-lg) var(--spacing-sm);
+        }
+        .section {
+            background-color: var(--bg-white);
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-md);
+            border-radius: 12px;
+            box-shadow: var(--shadow-light);
+            transition: var(--transition);
+        }
+        .section:hover {
+            box-shadow: var(--shadow-medium);
+        }
+        .section h2 {
+            color: var(--primary-color);
+            margin-bottom: var(--spacing-md);
+            padding-bottom: var(--spacing-xs);
+            border-bottom: 3px solid var(--secondary-color);
+            font-size: 1.75rem;
+        }
+        .section p {
+            margin-bottom: var(--spacing-xs);
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+        
+        /* ===== MISSION & VISION GRID ===== */
+        .mission-vision {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+        }
+        .mission-vision .section {
+            margin-bottom: 0;
+        }
+        
+        /* ===== LISTS ===== */
+        .programs-list {
+            list-style: none;
+            padding: 0;
+        }
+        .programs-list li {
+            padding: var(--spacing-sm);
+            margin-bottom: var(--spacing-xs);
+            background-color: var(--bg-light);
+            border-left: 4px solid var(--secondary-color);
+            border-radius: 6px;
+            transition: var(--transition);
+            color: var(--text-dark);
+        }
+        .programs-list li:hover {
+            transform: translateX(8px);
+            background-color: #e8f4f8;
+            box-shadow: var(--shadow-light);
+        }
+        .programs-list strong {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        /* ===== FOOTER ===== */
+        footer {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            color: white;
+            text-align: center;
+            padding: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+        footer p {
+            color: rgba(255,255,255,0.9);
+            margin: 0;
+        }
+        
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            /* Typography adjustments */
+            h1 { font-size: 1.75rem; }
+            h2 { font-size: 1.5rem; }
+            
+            /* Navigation becomes vertical */
+            nav {
+                padding: var(--spacing-sm);
+            }
+            nav a {
+                display: block;
+                margin: 8px 0;
+                width: 100%;
+            }
+            
+            /* Adjust spacing */
+            .container {
+                padding: var(--spacing-md) var(--spacing-sm);
+            }
+            .section {
+                padding: var(--spacing-md);
+            }
+            
+            /* Mission-vision stacks vertically */
+            .mission-vision {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-sm);
+            }
+            
+            /* Logo size adjustment */
+            .logo-container img {
+                max-width: 180px;
+            }
+            
+            /* Header adjustments */
+            header {
+                padding: var(--spacing-md) 0;
+            }
+            header h1 {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            /* Further reduce font sizes for mobile */
+            h1 { font-size: 1.5rem; }
+            h2 { font-size: 1.25rem; }
+            
+            /* Smaller logo on mobile */
+            .logo-container img {
+                max-width: 150px;
+            }
+            
+            /* Compact navigation */
+            nav a {
+                font-size: 0.85rem;
+                padding: 10px 12px;
+                margin: 5px 0;
+            }
+            
+            /* Reduce section padding */
+            .section {
+                padding: 20px 15px;
+            }
+        }
+        
+        /* ===== PRINT STYLES ===== */
+        @media print {
+            nav {
+                display: none;
+            }
+            body {
+                background: white;
+                font-size: 12pt;
+            }
+            .container {
+                max-width: 100%;
+            }
+            .section {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <header role="banner">
+        <div class="logo-container">
+            <img src="Logo.png.png" alt="Bugema University Official Logo">
+        </div>
+        <h1>Department of Computing and Informatics</h1>
+        <p>Bugema University</p>
+    </header>
+    
+    <nav role="navigation" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about Department.html" aria-current="page">About</a>
+        <a href="about Department.html#departments">Departments</a>
+        <a href="about Department.html#programs">Programs</a>
+        <a href="about Department.html#research">Research</a>
+        <a href="staff.html">Staff</a>
+        <a href="portal.html">Student Portal</a>
+        <a href="events.html">Events</a>
+        <a href="admission.html">Admissions</a>
+        <a href="registration Form.html">Registration</a>
+        <a href="Timetable page.html">Timetable</a>
+        <a href="links.html">Links</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+    
+    <div class="container" id="main-content">
+        <section class="section" role="article" aria-labelledby="about-heading">
+            <h2 id="about-heading">About the Faculty</h2>
+            <p>The Department of Computing and Informatics was established with a vision to provide quality education in science and technology fields. Since our founding, we have grown to become one of the leading departments at Bugema University, known for our commitment to academic excellence and innovation.</p>
+            <p>Over the years, we have expanded our programs to meet the evolving demands of the technology industry, consistently updating our curriculum to incorporate the latest advancements in computing, networking, and cybersecurity.</p>
+        </div>
+        
+        <div class="mission-vision" role="region" aria-label="Mission and Vision">
+            <div class="section">
+                <h2>Our Mission</h2>
+                <p>To provide transformative education in science and technology that empowers students to become innovative problem-solvers and leaders who positively impact society.</p>
+            </div>
+            
+            <div class="section">
+                <h2>Our Vision</h2>
+                <p>To be a center of excellence in science and technology education, research, and innovation in Africa and beyond.</p>
+            </div>
+        </div>
+        
+        <div id="departments" class="section" role="region" aria-labelledby="departments-heading">
+            <h2 id="departments-heading">Departments / Schools</h2>
+            <p>Our department is organized into specialized divisions focusing on key areas of computing and informatics:</p>
+            <ul class="programs-list">
+                <li><strong>Department of Computer Science</strong> - Algorithms, software development, artificial intelligence, data science</li>
+                <li><strong>Department of Information Technology</strong> - IT management, systems administration, cloud computing</li>
+                <li><strong>Department of Software Engineering</strong> - Software design, development methodologies, quality assurance</li>
+                <li><strong>Department of Networks and Security</strong> - Network infrastructure, cybersecurity, telecommunications</li>
+            </ul>
+        </div>
+        
+        <div id="programs" class="section" role="region" aria-labelledby="programs-heading">
+            <h2 id="programs-heading">Academic Programs</h2>
+            <p>We offer comprehensive undergraduate programs designed to prepare students for successful careers in technology:</p>
+            <ul class="programs-list">
+                <li>Bachelor of Science in Computer Science</li>
+                <li>Bachelor of Science in Information Technology</li>
+                <li>Bachelor of Science in Software Engineering</li>
+                <li>Bachelor of Science in Network Administration</li>
+                <li>Bachelor of Science in Cybersecurity</li>
+            </ul>
+        </div>
+        
+        <div id="staff" class="section" role="region" aria-labelledby="staff-heading">
+            <h2 id="staff-heading">Our Team / Staff</h2>
+            <p>Our department is staffed by highly qualified faculty members who bring a wealth of academic and industry experience. They are dedicated to mentoring students and conducting research that addresses real-world challenges.</p>
+            <p>With state-of-the-art laboratories and strong industry partnerships, our team ensures that students receive both theoretical knowledge and practical skills necessary for success in the technology sector.</p>
+            <p>For full staff profiles, contact details and individual research interests, please see our dedicated <a href="staff.html" style="color:#1e3a8a;font-weight:600;">Staff &amp; Faculty page</a>.</p>
+        </div>
+        
+        <div id="research" class="section" role="region" aria-labelledby="research-heading">
+            <h2 id="research-heading">Research & Publications</h2>
+            <p>Our faculty and students are engaged in cutting-edge research across multiple domains of computing and informatics. We focus on both theoretical foundations and practical applications that address contemporary challenges.</p>
+            <p><strong>Key Research Areas:</strong></p>
+            <ul class="programs-list">
+                <li>Artificial Intelligence and Machine Learning</li>
+                <li>Cybersecurity and Network Protection</li>
+                <li>Data Science and Analytics</li>
+                <li>Software Engineering Practices</li>
+                <li>Cloud Computing and Distributed Systems</li>
+                <li>Human-Computer Interaction</li>
+            </ul>
+            <p style="margin-top: 15px;"><strong>Recent Publications:</strong></p>
+            <ul class="programs-list">
+                <li>Machine Learning Approaches to Network Intrusion Detection (2025)</li>
+                <li>Optimizing Cloud Resource Allocation in Distributed Systems (2025)</li>
+                <li>User Experience Design Patterns in Web Applications (2024)</li>
+                <li>Blockchain Technology for Secure Data Management (2024)</li>
+            </ul>
+        </div>
+        
+        <div class="section" role="article" aria-labelledby="news-heading">
+            <h2 id="news-heading">News & Events</h2>
+            <p>Stay updated with the latest happenings in our department:</p>
+            <ul class="programs-list">
+                <li><strong>Tech Innovation Week 2026</strong> - March 15-20, 2026<br><small>Showcasing student projects and industry partnerships</small></li>
+                <li><strong>Guest Lecture Series</strong> - Every Friday<br><small>Industry experts share insights on emerging technologies</small></li>
+                <li><strong>Research Symposium</strong> - April 10, 2026<br><small>Faculty and student research presentations</small></li>
+                <li><strong>Career Fair</strong> - May 5, 2026<br><small>Connect with leading tech companies</small></li>
+            </ul>
+        </div>
+    
+        <!-- Canonical footer injected -->
+        <footer class="site-footer" itemscope itemtype="https://schema.org/Person" aria-label="Site footer" style="background:linear-gradient(135deg,#1e3a8a 0%,#1e40af 100%);color:#fff;padding:28px;border-radius:8px;margin-top:28px;">
+            <div style="max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;font-family:Segoe UI,system-ui,sans-serif;">
+                <div style="flex:1;min-width:220px;">
+                    <p style="margin:0;font-size:18px;font-weight:700">&copy; 2026 Bugema University.</p>
+                    <p style="margin:6px 0 0 0;font-weight:600">Designed by Ir VM Authentic</p>
+                    <meta itemprop="name" content="Valdy Mawete Authentic" />
+                    <meta itemprop="telephone" content="+256781647556" />
+                    <meta itemprop="email" content="authenticmawete@gmail.com" />
+                    <link itemprop="sameAs" href="https://facebook.com/ValdyMaweteAuthentic" />
+                    <link itemprop="sameAs" href="https://instagram.com/ValdyMaweteAuthentic" />
+                    <link itemprop="sameAs" href="https://x.com/ValdyMaweteAuthentic" />
+                    <link itemprop="sameAs" href="https://www.threads.net/@ValdyMaweteAuthentic" />
+                    <link itemprop="sameAs" href="https://linkedin.com/in/ValdyMaweteAuthentic" />
+                    <link itemprop="sameAs" href="https://github.com/valdymawete3012" />
+                </div>
+
+                <div style="flex:1;min-width:280px;text-align:right;">
+                    <div style="margin-bottom:8px;font-weight:700">Connect</div>
+                    <div style="display:flex;gap:12px;justify-content:flex-end;align-items:center;flex-wrap:wrap;">
+                        <a href="https://facebook.com/ValdyMaweteAuthentic" aria-label="Facebook: Valdy Mawete Authentic" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M22 12.07C22 6.48 17.52 2 11.93 2S2 6.48 2 12.07c0 4.99 3.66 9.13 8.44 9.93v-7.03H7.9v-2.9h2.54V9.41c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.45h-1.25c-1.23 0-1.61.77-1.61 1.56v1.88h2.74l-.44 2.9h-2.3V22c4.78-.8 8.44-4.94 8.44-9.93z"/></svg>
+                            <span style="font-size:14px;">Facebook</span>
+                        </a>
+
+                        <a href="https://instagram.com/ValdyMaweteAuthentic" aria-label="Instagram: Valdy Mawete Authentic" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm5 6.5A4.5 4.5 0 106 13a4.5 4.5 0 006-4.5zm4.8-2.3a1.2 1.2 0 11-2.4 0 1.2 1.2 0 012.4 0z"/></svg>
+                            <span style="font-size:14px;">Instagram</span>
+                        </a>
+
+                        <a href="https://x.com/ValdyMaweteAuthentic" aria-label="X (Twitter): Valdy Mawete Authentic" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M22.46 6c-.77.35-1.6.58-2.46.69a4.3 4.3 0 001.88-2.37 8.6 8.6 0 01-2.72 1.04 4.28 4.28 0 00-7.3 3.9A12.14 12.14 0 013 4.79a4.28 4.28 0 001.33 5.71 4.24 4.24 0 01-1.94-.54v.05a4.28 4.28 0 003.43 4.2 4.3 4.3 0 01-1.93.07 4.28 4.28 0 003.99 2.97A8.6 8.6 0 012 19.54a12.12 12.12 0 006.56 1.92c7.88 0 12.2-6.53 12.2-12.2v-.56A8.7 8.7 0 0024 5.6a8.4 8.4 0 01-2.54.7z"/></svg>
+                            <span style="font-size:14px;">X</span>
+                        </a>
+
+                        <a href="https://www.threads.net/@ValdyMaweteAuthentic" aria-label="Threads: Valdy Mawete Authentic" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M12 2C7.03 2 3 6.03 3 11c0 4.97 4.03 9 9 9s9-4.03 9-9c0-4.97-4.03-9-9-9zm1 13h-2v-2h2v2zm0-4h-2V7h2v4z"/></svg>
+                            <span style="font-size:14px;">Threads</span>
+                        </a>
+
+                        <a href="https://linkedin.com/in/ValdyMaweteAuthentic" aria-label="LinkedIn: Valdy Mawete Authentic" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.5 8h4V24h-4V8zm7.5 0h3.8v2.2h.1c.5-1 1.8-2.2 3.7-2.2 4 0 4.7 2.6 4.7 6v10H17v-8.7c0-2.1 0-4.9-3-4.9-3 0-3.5 2.2-3.5 4.6V24H8V8z"/></svg>
+                            <span style="font-size:14px;">LinkedIn</span>
+                        </a>
+
+                        <a href="https://github.com/valdymawete3012" aria-label="GitHub: valdymawete3012" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.38 7.86 10.9.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.38-3.88-1.38-.53-1.35-1.3-1.71-1.3-1.71-1.06-.73.08-.72.08-.72 1.18.08 1.8 1.22 1.8 1.22 1.04 1.78 2.73 1.27 3.4.97.11-.76.41-1.27.74-1.56-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .98-.31 3.2 1.19a11.1 11.1 0 012.92-.39c.99 0 1.98.13 2.92.39 2.22-1.5 3.2-1.19 3.2-1.19.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.68.42.36.8 1.07.8 2.16 0 1.56-.01 2.82-.01 3.2 0 .3.21.66.79.55A10.5 10.5 0 0023.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
+                            <span style="font-size:14px;">GitHub</span>
+                        </a>
+                    </div>
+
+                      <div style="margin-top:10px;font-size:14px;">Email: <a href="mailto:authenticmawete@gmail.com" style="color:#fff;text-decoration:none">authenticmawete@gmail.com</a> &nbsp;|&nbsp; WhatsApp: <a href="https://wa.me/256781647556" style="color:#fff;text-decoration:none">+256 781647556</a> &nbsp;|&nbsp; Phone: <a href="tel:+256781647556" style="color:#fff;text-decoration:none">+256 781647556</a></div>
+                </div>
+            </div>
+        </footer>
+</body>
+</html>

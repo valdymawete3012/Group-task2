@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎓 Bugema University - Forms Portal</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #3b82f6;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --text-dark: #1f2937;
+            --white: #ffffff;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .logo img {
+            max-width: 150px;
+            height: auto;
+            border-radius: 50%;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #6b7280;
+            font-size: 1.2rem;
+        }
+        
+        .welcome-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .welcome-text {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .welcome-text h2 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+        
+        .welcome-text p {
+            color: #6b7280;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .forms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .form-card {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        
+        .form-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+        
+        .form-icon {
+            font-size: 4rem;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .form-title {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: 700;
+        }
+        
+        .form-description {
+            color: #6b7280;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .feature-list {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+        
+        .feature-list li {
+            padding: 8px 0;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+        }
+        
+        .feature-list li::before {
+            content: "✅";
+            margin-right: 10px;
+        }
+        
+        .action-button {
+            display: inline-block;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 700;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .action-button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .info-section {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin-top: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .info-section h3 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+        
+        .steps {
+            list-style: none;
+            counter-reset: step-counter;
+        }
+        
+        .steps li {
+            counter-increment: step-counter;
+            padding: 15px 0 15px 50px;
+            position: relative;
+            margin-bottom: 15px;
+        }
+        
+        .steps li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: 700;
+        }
+        
+        .note-box {
+            background: #fef3c7;
+            border-left: 5px solid var(--accent);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .note-box strong {
+            color: #92400e;
+        }
+        
+        footer {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 30px;
+            color: #6b7280;
+        }
+        
+        @media (max-width: 768px) {
+            .forms-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .form-card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <img src="Logo.png.png" alt="Bugema University Logo">
+            </div>
+            <h1>Bugema University</h1>
+            <p class="subtitle">School of Science and Technology</p>
+        </header>
+        
+        <div class="welcome-card">
+            <div class="welcome-text">
+                <h2>🎓 Welcome to the Student Forms Portal</h2>
+                <p>Access all admission and registration forms in one place.<br>
+                Fill out your form online and download your official documents instantly!</p>
+            </div>
+            
+            <div class="forms-grid">
+                <!-- Admission Form Card -->
+                <a href="admission.html" class="form-card">
+                    <div class="form-icon">🎓</div>
+                    <h3 class="form-title">Admission Application</h3>
+                    <p class="form-description">For new students applying to Bugema University for undergraduate programs</p>
+                    
+                    <ul class="feature-list">
+                        <li>Apply for undergraduate programs</li>
+                        <li>Generate official admission letter</li>
+                        <li>Get unique student ID number</li>
+                        <li>Download PDF instantly</li>
+                        <li>Choose regular or in-service status</li>
+                    </ul>
+                    
+                    <button class="action-button">
+                        📝 Apply for Admission Now
+                    </button>
+                </a>
+                
+                <!-- Registration Form Card -->
+                <a href="registration Form.html" class="form-card">
+                    <div class="form-icon">📚</div>
+                    <h3 class="form-title">Course Registration</h3>
+                    <p class="form-description">For registered students to enroll in courses for the semester</p>
+                    
+                    <ul class="feature-list">
+                        <li>Register for course units</li>
+                        <li>Generate official registration card</li>
+                        <li>Get unique student ID number</li>
+                        <li>Download PDF instantly</li>
+                        <li>Select multiple course units</li>
+                    </ul>
+                    
+                    <button class="action-button">
+                        📋 Register for Courses Now
+                    </button>
+                </a>
+            </div>
+        </div>
+        
+        <div class="info-section">
+            <h3>📖 How It Works</h3>
+            
+            <ol class="steps">
+                <li><strong>Choose Your Form:</strong> Select either Admission Application (for new students) or Course Registration (for current students)</li>
+                
+                <li><strong>Fill in Your Details:</strong> Complete all required fields marked with a red asterisk (*)</li>
+                
+                <li><strong>Submit the Form:</strong> Click the submit button at the bottom of the form</li>
+                
+                <li><strong>Review Your Document:</strong> Your official document will appear instantly with your unique ID number</li>
+                
+                <li><strong>Download PDF:</strong> Click the "Download PDF" button to save or print your document</li>
+            </ol>
+            
+            <div class="note-box">
+                <strong>💡 Important Note:</strong><br>
+                Your student ID number is automatically generated based on your chosen program. 
+                Keep this number safe as it will be used throughout your academic journey!
+            </div>
+            
+            <div style="margin-top: 30px;">
+                <h4 style="color: var(--primary); margin-bottom: 15px;">🆔 Sample ID Number Format:</h4>
+                <div style="background: #f3f4f6; padding: 20px; border-radius: 10px; font-family: monospace; font-size: 1.2rem; text-align: center;">
+                    24/BCN/BU/R/0007
+                </div>
+                <p style="margin-top: 15px; color: #6b7280; font-size: 0.95rem;">
+                    <strong>Where:</strong> 24 = Year | BCN = Network Administration | BU = Bugema University | R = Regular Student | 0007 = Unique Number
+                </p>
+            </div>
+        </div>
+        
+        <div class="info-section" style="margin-top: 20px;">
+            <h3>🎯 Available Programs</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-top: 20px;">
+                <div style="background: #f3f4f6; padding: 15px; border-radius: 10px; border-left: 4px solid var(--secondary);">
+                    <strong>💻 Computer Science</strong><br>
+                    <small style="color: #6b7280;">Code: BCS</small>
+                </div>
+                <div style="background: #f3f4f6; padding: 15px; border-radius: 10px; border-left: 4px solid var(--secondary);">
+                    <strong>🖥️ Information Technology</strong><br>
+                    <small style="color: #6b7280;">Code: BIT</small>
+                </div>
+                <div style="background: #f3f4f6; padding: 15px; border-radius: 10px; border-left: 4px solid var(--secondary);">
+                    <strong>⚙️ Software Engineering</strong><br>
+                    <small style="color: #6b7280;">Code: BSE</small>
+                </div>
+                <div style="background: #f3f4f6; padding: 15px; border-radius: 10px; border-left: 4px solid var(--secondary);">
+                    <strong>🌐 Network Administration</strong><br>
+                    <small style="color: #6b7280;">Code: BCN</small>
+                </div>
+                <div style="background: #f3f4f6; padding: 15px; border-radius: 10px; border-left: 4px solid var(--secondary);">
+                    <strong>🔒 Cybersecurity</strong><br>
+                    <small style="color: #6b7280;">Code: BCY</small>
+                </div>
+            </div>
+        </div>
+        
+                <!-- Canonical footer include from includes/footer.html -->
+                <!-- Canonical footer include — professional two-line footer with details -->
+                <footer class="site-footer" itemscope itemtype="https://schema.org/Organization" aria-label="Site footer" style="background:linear-gradient(135deg,#1e3a8a 0%,#1e40af 100%);color:#fff;padding:20px 18px;margin-top:28px;border-top:4px solid rgba(255,255,255,0.03);">
+                    <div style="max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;font-family:Segoe UI,system-ui,sans-serif;">
+
+                        <!-- Left: University primary line and small details -->
+                        <div style="flex:1;min-width:260px;">
+                            <div style="font-size:18px;font-weight:700;line-height:1;">&copy; 2026 Bugema University</div>
+                            <div style="margin-top:6px;font-size:13px;opacity:0.95;">Department of Computing &amp; Informatics — School of Science &amp; Technology</div>
+                            <div style="margin-top:8px;font-size:13px;color:rgba(255,255,255,0.9);">
+                                <span style="display:inline-flex;align-items:center;gap:8px;">
+                                    <!-- location -->
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#fff" opacity="0.95"/><circle cx="12" cy="9" r="2.5" fill="#1e3a8a"/></svg>
+                                    Block A, Bugema University, Kampala, Uganda
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Right: Valdy's line + contact & social -->
+                        <div style="flex:0 0 320px;min-width:220px;text-align:right;">
+                            <div style="font-size:15px;font-weight:700;line-height:1;">Valdy Mawete Authentic</div>
+                            <div style="margin-top:6px;font-size:13px;opacity:0.95;">Web &amp; UX • <a href="mailto:authenticmawete@gmail.com" style="color:#fff;text-decoration:underline;">authenticmawete@gmail.com</a></div>
+                            <div style="margin-top:8px;display:flex;gap:10px;justify-content:flex-end;align-items:center;">
+                                <a href="https://facebook.com/ValdyMaweteAuthentic" aria-label="Facebook" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M22 12.07C22 6.48 17.52 2 11.93 2S2 6.48 2 12.07c0 4.99 3.66 9.13 8.44 9.93v-7.03H7.9v-2.9h2.54V9.41c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.45h-1.25c-1.23 0-1.61.77-1.61 1.56v1.88h2.74l-.44 2.9h-2.3V22c4.78-.8 8.44-4.94 8.44-9.93z"/></svg>
+                                </a>
+                                <a href="https://instagram.com/ValdyMaweteAuthentic" aria-label="Instagram" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm5 6.5A4.5 4.5 0 106 13a4.5 4.5 0 006-4.5zm4.8-2.3a1.2 1.2 0 11-2.4 0 1.2 1.2 0 012.4 0z"/></svg>
+                                </a>
+                                <a href="https://x.com/ValdyMaweteAuthentic" aria-label="X (Twitter)" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M22.46 6c-.77.35-1.6.58-2.46.69a4.3 4.3 0 001.88-2.37 8.6 8.6 0 01-2.72 1.04 4.28 4.28 0 00-7.3 3.9A12.14 12.14 0 013 4.79a4.28 4.28 0 001.33 5.71 4.24 4.24 0 01-1.94-.54v.05a4.28 4.28 0 003.43 4.2 4.3 4.3 0 01-1.93.07 4.28 4.28 0 003.99 2.97A8.6 8.6 0 012 19.54a12.12 12.12 0 006.56 1.92c7.88 0 12.2-6.53 12.2-12.2v-.56A8.7 8.7 0 0024 5.6a8.4 8.4 0 01-2.54.7z"/></svg>
+                                </a>
+                                <a href="https://www.threads.net/@ValdyMaweteAuthentic" aria-label="Threads" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M12 2C7.03 2 3 6.03 3 11c0 4.97 4.03 9 9 9s9-4.03 9-9c0-4.97-4.03-9-9-9zm1 13h-2v-2h2v2zm0-4h-2V7h2v4z"/></svg>
+                                </a>
+                                <a href="https://linkedin.com/in/ValdyMaweteAuthentic" aria-label="LinkedIn" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.5 8h4V24h-4V8zm7.5 0h3.8v2.2h.1c.5-1 1.8-2.2 3.7-2.2 4 0 4.7 2.6 4.7 6v10H17v-8.7c0-2.1 0-4.9-3-4.9-3 0-3.5 2.2-3.5 4.6V24H8V8z"/></svg>
+                                </a>
+                                <a href="https://github.com/valdymawete3012" aria-label="GitHub" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.38 7.86 10.9.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.38-3.88-1.38-.53-1.35-1.3-1.71-1.3-1.71-1.06-.73.08-.72.08-.72 1.18.08 1.8 1.22 1.8 1.22 1.04 1.78 2.73 1.27 3.4.97.11-.76.41-1.27.74-1.56-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .98-.31 3.2 1.19a11.1 11.1 0 012.92-.39c.99 0 1.98.13 2.92.39 2.22-1.5 3.2-1.19 3.2-1.19.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.68.42.36.8 1.07.8 2.16 0 1.56-.01 2.82-.01 3.2 0 .3.21.66.79.55A10.5 10.5 0 0023.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
+                                </a>
+                            </div>
+
+                            <div style="margin-top:8px;font-size:13px;color:rgba(255,255,255,0.9);">
+                                Email: <a href="mailto:authenticmawete@gmail.com" style="color:#fff;text-decoration:underline;">authenticmawete@gmail.com</a>
+                                &nbsp;|&nbsp;
+                                WhatsApp: <a href="https://wa.me/256781647556" style="color:#fff;text-decoration:underline;">+256 781 647 556</a>
+                                &nbsp;|&nbsp;
+                                Phone: <a href="tel:+256781647556" style="color:#fff;text-decoration:underline;">+256 781 647 556</a>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Small accessibility + hover styles scoped to footer -->
+                    <style>
+                        .site-footer a{transition:transform .12s ease,opacity .12s ease}
+                        .site-footer a:focus,.site-footer a:hover{transform:translateY(-2px);opacity:0.96}
+                        .site-footer a:focus{outline:3px solid rgba(255,255,255,0.18);outline-offset:4px;border-radius:6px}
+                        @media (max-width:640px){
+                            .site-footer div[style*="flex:0 0 320px"]{text-align:center;flex:1}
+                            .site-footer div[style*="flex:0 0 320px"] > div{justify-content:center}
+                        }
+                    </style>
+
+                </footer>
+    </div>
+</body>
+</html>
